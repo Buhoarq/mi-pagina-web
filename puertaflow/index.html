@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<title>PuertaPlan v0.34 β · Hospital de Coquimbo</title>
+<title>PuertaPlan v0.35 β · Hospital de Coquimbo</title>
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,7 +498,7 @@ html.oscuro #visor{background:#0F172A}
   <div class="brand">
     <div class="brand-logo"><svg viewBox="192 208 1218 1198" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
     <div class="brand-txt">
-      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.34 β</span></span>
+      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.35 β</span></span>
       <span class="brand-sub" id="subMarca">Hospital de Coquimbo · Puertas</span>
     </div>
   </div>
@@ -513,7 +513,7 @@ html.oscuro #visor{background:#0F172A}
         <div class="saludo" id="saludo"></div>
         <div class="heroe-top">
           <div class="heroe-ico" style="background:#0F766E"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 3h10l2 1v16l-2 1H6z"/><circle cx="14" cy="12" r="1"/></svg></div>
-          <div><span class="eyebrow">PuertaPlan v0.34 β · Módulo de puertas de FlujoPlan (maqueta)</span><h2>Ubica cada tipo de puerta y marca su avance</h2></div>
+          <div><span class="eyebrow">PuertaPlan v0.35 β · Módulo de puertas de FlujoPlan (maqueta)</span><h2>Ubica cada tipo de puerta y marca su avance</h2></div>
         </div>
         <p>Todas las puertas del modelo BIM ya están cargadas por nivel, con su tipo, resistencia al fuego y clasificación acústica. Usa <b>🎯 Filtrar tipos</b> para encerrar en un círculo de color uno o varios tipos (por ejemplo las cortafuego) y ubícalas piso por piso. Las puertas RF y acústicas llevan la etapa de <b>refuerzo metálico</b>.</p>
         <div class="leyenda-tipos"><span class="ley"><span class="ic g" style="background:#64748B"></span>Trazado</span><span class="ley"><span class="ic g" style="background:#DC2626"></span>Refuerzo</span><span class="ley"><span class="ic g" style="background:#F59E0B"></span>Recibido</span><span class="ley"><span class="ic g" style="background:#2563EB"></span>Marco</span><span class="ley"><span class="ic g" style="background:#7C3AED"></span>Hoja</span><span class="ley"><span class="ic g" style="background:#16A34A"></span>Quincallería</span></div>
@@ -528,6 +528,7 @@ html.oscuro #visor{background:#0F172A}
       <div class="tarjeta"><h3>🏢 Avance por nivel <span class="nota" style="font-weight:600">· toca un nivel para abrirlo</span></h3><div id="matrizInicio"></div></div>
       <div class="acciones-rapidas">
         <button class="btn principal grande" id="btnIrPlano">🗺️ Marcar avance en planta</button>
+        <button class="btn secundario" id="btnDetalles">📐 Detalles oficiales de refuerzo y puertas cortafuego</button>
         <a class="btn secundario" href="coordinacion.html" style="text-align:center">🤝 Coordinación de refuerzos · trazado ↔ subcontrato</a>
         <div class="fila-btn"><button class="btn secundario" id="btnIrFiltro">🎯 Ubicar por tipo</button><button class="btn secundario" id="btnIrAvance">📊 Avance</button><a class="btn secundario" href="../obraflow/" style="text-align:center">🏗️ FlujoPlan</a></div>
       </div>
@@ -569,7 +570,7 @@ html.oscuro #visor{background:#0F172A}
   <button class="pestana" data-v="plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 11h8M11 5v14M15 11h6"/></svg><span>Planta</span></button>
   <button class="pestana" data-v="avance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Avance</span></button>
 </nav>
-<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">v0.34 β</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
+<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">v0.35 β</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
 <div id="acceso">
   <div class="acceso-caja">
     <div class="acceso-logo"><svg viewBox="192 208 1218 1198" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
@@ -595,7 +596,7 @@ html.oscuro #visor{background:#0F172A}
    Hospital de Coquimbo · Desarrollado por Renato Martínez Palominos
    © 2026 Renato Martínez Palominos – Todos los derechos reservados. */
 'use strict';
-const APP_VER='v0.34 β',OBRA='Hospital de Coquimbo';
+const APP_VER='v0.35 β',OBRA='Hospital de Coquimbo';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RUTA_TABI='../tabiflow/';
 let TIPOSTAB={},TABSEL=null;   /* v0.23: tabiques TF en rojo y su ficha al tocarlos (igual que la coordinación) */
@@ -671,7 +672,7 @@ async function deshacer(){const lote=estado.deshacer.pop();if(!lote){toast('Nada
 /* ---------------- carga ---------------- */
 async function cargarModelos(){progreso('Abriendo los planos…');
   const [mb,pb]=await Promise.all([bajar(RUTA_TABI+'modelo.enc'),bajar('puertas.enc')]);
-  MOD=await descifrar(CLAVE,mb);const PZ=await descifrar(CLAVE,pb);if(typeof FONDO!=='undefined'&&0)FONDO.cargar(CLAVE,()=>render());TIPOS=PZ.tipos||{};TIPOSTAB=MOD.tipos||{};
+  MOD=await descifrar(CLAVE,mb);const PZ=await descifrar(CLAVE,pb);if(typeof FONDO!=='undefined'&&1)FONDO.cargar(CLAVE,()=>render());TIPOS=PZ.tipos||{};TIPOSTAB=MOD.tipos||{};
   const porId=new Map(MOD.niveles.map(n=>[n.id,n]));
   NIVELES=PZ.niveles.filter(n=>n.pue.length).map(n=>{const m=porId.get(n.id)||{};return {id:n.id,bbox:m.bbox,tab:m.tab||[],col:m.col||[],mur:m.mur||[],ejes:m.ejes||[],rec:m.rec||[],los:m.los||[],pex:m.pex||[],esc:m.esc||[],art:m.art||[],pue:n.pue};});
   PUE=new Map();
@@ -854,7 +855,7 @@ function abrirFicha(p){const w=pesosDe(p),t=TIPOS[p.t]||{};const hist=[];const m
   abrirHoja('<div class="hoja-titulo">🚪 Puerta '+escapar(p.t)+'</div><div class="hoja-sub">'+escapar(t.uso||'')+' '+badges(p)+'<br>'+(p.r.length?'Recintos: <b>'+[...new Set(p.r)].map(escapar).join(' ↔ ')+'</b>':'')+'</div>'+
    '<div class="ficha"><div class="meta-item"><span>Vano</span><b>'+(p.an?p.an+'×'+p.al+' cm':'—')+'</b></div><div class="meta-item"><span>Hojas</span><b>'+(p.h2?'2':'1')+'</b></div><div class="meta-item"><span>Refuerzo</span><b>'+(p.ref?'Sí 🔩':'No')+'</b></div></div>'+
    (p.ref?'<div class="info-sello" style="margin:4px 0 8px">🔩 Lleva <b>refuerzo metálico</b> (perfil cajón 150×100×4 mm de losa a losa con anclajes, lámina 9418) antes del marco.</div>':'')+
-   (false&&/^PFA-/.test(p.t)?'<div class="fila-btn" style="flex-wrap:wrap;gap:6px;margin:0 0 8px"><button class="btn secundario" style="flex:1 1 45%" data-det="tipo:'+escapar(p.t)+'">📐 Detalle '+escapar(p.t)+'</button><button class="btn secundario" style="flex:1 1 45%" data-det="refuerzo">🔩 Detalle refuerzo</button></div>':'')+
+   (/^PFA-/.test(p.t)?'<div class="fila-btn" style="flex-wrap:wrap;gap:6px;margin:0 0 8px"><button class="btn secundario" style="flex:1 1 45%" data-det="tipo:'+escapar(p.t)+'">📐 Detalle '+escapar(p.t)+'</button><button class="btn secundario" style="flex:1 1 45%" data-det="refuerzo">🔩 Detalle refuerzo</button></div>':'')+
    '<label class="etiqueta">Etapas · jornada '+diaCorta(hoyDia())+'</label>'+
    etapasDe(p).map(et=>{const f=fEt(p.g,et),ev=(ESTADO.get(p.g)||{})[et];return '<div class="etapa-fila"><span class="ic g" style="background:'+ETAPAS[et].color+';width:18px;height:18px;border-radius:5px;display:inline-block"></span><div class="info"><b>'+escapar(ETAPAS[et].n)+' <span style="font-weight:600;color:var(--tenue)">· '+w[et]+'%</span></b>'+(ev?Math.round(f*100)+'% · '+diaCorta(ev.ev.dia)+' · '+escapar(ev.ev.por||''):'Pendiente')+'</div><div class="acc"><button class="frac-btn'+(f>=1?' on':'')+'" style="--c:'+ETAPAS[et].color+'" data-fr="'+et+'">100%</button></div></div>'+
      '<div class="slider-etapa" style="--c:'+ETAPAS[et].color+'"><input type="range" min="0" max="100" step="10" value="'+Math.round(f*100)+'" data-et="'+et+'"><span class="sl-val">'+Math.round(f*100)+'%</span></div>';}).join('')+
@@ -866,11 +867,11 @@ function abrirFicha(p){const w=pesosDe(p),t=TIPOS[p.t]||{};const hist=[];const m
   $$('#hojaContenido [data-fr]').forEach(b=>b.onclick=()=>fijar(b.dataset.fr,1));}
 /* ---------------- ficha oficial de puertas cortafuego (vectorial, dentro de coord.enc) ---------------- */
 async function cargarFicha(){if(FOF)return FOF;if(!KCOORD)await cargarCoord();if(!KCOORD)throw new Error('sin acceso');progreso('Abriendo la ficha oficial…');
-  try{const d=await descifrar(KCOORD,await bajar('coord.enc'));FOF={svg:d.ficha.svg,det:d.ficha.detalles,rev:d.ficha.rev,fecha:d.ficha.fecha,cod:d.ficha.codigo,tipos:d.tipos};}finally{progreso(null);}return FOF;}
+  try{const d=await descifrar(KCOORD,await bajar('coordficha.enc'));FOF={svg:d.ficha.svg,det:d.ficha.detalles,rev:d.ficha.rev,fecha:d.ficha.fecha,cod:d.ficha.codigo,tipos:d.tipos};}finally{progreso(null);}return FOF;}
 let visorURL=null;
 /* 18-11-2026 (Renato, instrucción obligatoria de control documental del 17-11): sin detalles oficiales, planos ni EETT en la app; se piden a Calidad / Control Documental */
-const SIN_DOCS='Los detalles, planos y especificaciones se piden a Calidad o Control Documental.';
-async function abrirDetalle(cual){toast(SIN_DOCS);return;let F;try{F=await cargarFicha();}catch(e){toast('No se pudo abrir la ficha oficial','error');return;}let caja,tit;
+/* 04-12-2026: Control Documental aceptó volver a tener los detalles oficiales en la app (la ficha viene de coordficha.enc) */
+async function abrirDetalle(cual){let F;try{F=await cargarFicha();}catch(e){toast('No se pudo abrir la ficha oficial','error');return;}let caja,tit;
   if(cual.startsWith('tipo:')){const t=F.tipos[cual.slice(5)];caja=t&&t.caja;tit=cual.slice(5)+(t?' · '+t.d+' '+t.rf:'');}else{const d=F.det.find(x=>x.id===cual);caja=d&&d.caja;tit=d&&d.n;}
   if(!caja){toast('Ese tipo no está en la ficha oficial');return;}const [x,y,w,h]=caja;
   const svg=F.svg.replace(/<svg([^>]*?)width="[^"]*" height="[^"]*" viewBox="[^"]*"/,'<svg$1width="'+w+'" height="'+h+'" viewBox="'+x+' '+y+' '+w+' '+h+'"');
@@ -878,7 +879,7 @@ async function abrirDetalle(cual){toast(SIN_DOCS);return;let F;try{F=await carga
   $('#visorTitulo').textContent=tit;$('#visorSub').textContent='Ficha oficial '+F.cod+' · rev. '+F.rev+' · '+F.fecha;const img=$('#visorImg');img.style.width='100%';img.dataset.z='1';img.src=visorURL;$('#visor').classList.add('visible');$('#visorCaja').scrollTo(0,0);}
 function zoomVisor(f){const img=$('#visorImg'),c=$('#visorCaja');const z0=+img.dataset.z||1,z=Math.max(1,Math.min(12,z0*f));const cx=(c.scrollLeft+c.clientWidth/2)/c.scrollWidth,cy=(c.scrollTop+c.clientHeight/2)/c.scrollHeight;
   img.dataset.z=z;img.style.width=(z*100)+'%';requestAnimationFrame(()=>{c.scrollLeft=cx*c.scrollWidth-c.clientWidth/2;c.scrollTop=cy*c.scrollHeight-c.clientHeight/2;});}
-async function abrirDetalles(){toast(SIN_DOCS);return;let F;try{F=await cargarFicha();}catch(e){toast('No se pudo abrir la ficha oficial','error');return;}
+async function abrirDetalles(){let F;try{F=await cargarFicha();}catch(e){toast('No se pudo abrir la ficha oficial','error');return;}
   abrirHoja('<div class="hoja-titulo">📐 Detalles oficiales · puertas cortafuego</div><div class="hoja-sub">Ficha '+escapar(F.cod)+' · rev. '+escapar(F.rev)+' · '+escapar(F.fecha)+'</div>'+
     '<div class="fila-btn" style="flex-wrap:wrap;gap:6px;margin:8px 0"><button class="btn principal" style="flex:1 1 45%" data-det="refuerzo">🔩 Refuerzo metálico</button><button class="btn secundario" style="flex:1 1 45%" data-det="marcos">🧱 Marcos en tabique</button><button class="btn secundario" style="flex:1 1 100%" data-det="ficha">📄 Ficha completa</button></div>'+
     '<label class="etiqueta">Por tipo de puerta</label><div class="lista-busca">'+Object.entries(F.tipos).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,t])=>'<button data-det="tipo:'+escapar(k)+'"><b>'+escapar(k)+'</b>&nbsp;'+escapar(t.d)+' <span class="bdg rf">🔥 '+escapar(t.rf)+'</span><small>'+escapar(t.vano)+' mm</small></button>').join('')+'</div>');}
