@@ -514,7 +514,7 @@ textarea.campo{resize:vertical;min-height:70px;font-family:inherit}
   <div class="brand">
     <div class="brand-logo"><svg fill="none" viewBox="192 208 1218 1198" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
     <div class="brand-txt">
-      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.43 β</span></span>
+      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.44 β</span></span>
       <span class="brand-sub" id="subMarca">Coordinación de refuerzos</span>
     </div>
   </div>
@@ -566,7 +566,7 @@ textarea.campo{resize:vertical;min-height:70px;font-family:inherit}
   <button class="pestana activa" data-v="tablero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Tablero</span></button>
   <button class="pestana" data-v="planta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 11h8M11 5v14M15 11h6"/></svg><span>Planta</span></button>
 </nav>
-<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">Coordinación v0.43 β</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
+<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">Coordinación v0.44 β</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
 <div id="acceso">
   <div class="acceso-caja">
     <div class="acceso-logo"><svg fill="none" viewBox="192 208 1218 1198" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
@@ -991,7 +991,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
    Hospital de Coquimbo · Desarrollado por Renato Martínez Palominos
    © 2026 Renato Martínez Palominos – Todos los derechos reservados. */
 'use strict';
-const APP_VER='v0.43 β',OBRA='Hospital de Coquimbo';
+const APP_VER='v0.44 β',OBRA='Hospital de Coquimbo';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RUTA_TABI='../tabiflow/';
 let TIPOSTAB={},TABSEL=null;   /* v0.21: tipos de tabique (TF en rojo tenue) y tabique tocado */
@@ -1510,6 +1510,64 @@ function planoVanos(n,W,H){const c=document.createElement('canvas');c.width=W;c.
   for(const p of n.pue){const v=vanoDe(p.g);const c0=v?VRES[v.res].c:'#CBD5E1';const r=Math.max(p.rad*1.6,7*px);x.beginPath();x.arc(p.cx,p.cy,r,0,Math.PI*2);x.globalAlpha=v?.35:.15;x.fillStyle=c0;x.fill();x.globalAlpha=1;x.lineWidth=(v?2.6:1.4)*px;x.strokeStyle=c0;x.stroke();}
   return c.toDataURL('image/jpeg',0.85);}
 const VCRIT='Vano libre ejecutado comparado con el vano requerido de la ficha oficial de puertas cortafuego (vano de obra). Cumple solo si la medida es exacta (0,0 mm): más angosto en rojo, más ancho en amarillo. Ancho en 3 puntos (superior, medio, inferior) y alto en ambos extremos; la diferencia se calcula con la medida más desfavorable. Plomo: desplome de cada jamba; nivel: diferencia del dintel entre extremos; escuadra: diferencia entre diagonales.';
+async function hojaVano(doc,x,k,{W,H,M}){const {p,v}=x,t=v.t,m=v.m,R=v.R||{},ti=TIPOS[p.t]||{},i=info(p.g);
+  const RGB=c=>hex(c),colD=d=>d==null?'#64748B':d<0?VRES.falta.c:d>0?VRES.sobra.c:VRES.ok.c,dif=(a,r)=>a>0&&r?r1(a-r):null;let y=20;
+  /* encabezado */
+  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(30,41,59);doc.text('V-'+String(k).padStart(3,'0')+'   '+p.t+'  ·  '+etqNivel(p.nv),M,y+4);
+  doc.setFillColor(...RGB(VRES[v.res].c));const rt=VRES[v.res].n.toUpperCase();doc.setFontSize(9);const rw=doc.getTextWidth(rt)+8;doc.roundedRect(W-M-rw,y-1,rw,7.5,2,2,'F');doc.setTextColor(255);doc.text(rt,W-M-rw/2,y+4,{align:'center'});
+  y+=10;doc.setFontSize(9);doc.setTextColor(30,41,59);doc.setFillColor(...RGB(EST[i.est].color));doc.circle(M+2,y-1.2,1.8,'F');doc.setFont('helvetica','bold');doc.text('Estado: ',M+6,y);doc.setFont('helvetica','normal');doc.text(EST[i.est].n+(i.prob?'  ·  con problema abierto':'')+(i.rdi&&i.rdi.length?'  ·  '+i.rdi.length+' interferencia(s) RDI':''),M+19,y);
+  y+=6;
+  /* identificación */
+  const filas=[['Recintos',recintos(p).replace(/ ↔ /g,' / ')],['Ejes',ejesDe(p)||'—'],['Coordenadas','X '+(p.cx/100).toFixed(2).replace('.',',')+' m · Y '+(p.cy/100).toFixed(2).replace('.',',')+' m (modelo)'],['Código',p.t+' · '+(ti.d||'')],['Resistencia',(ti.rf||'—')+' · ID Revit '+(p.id||'—')],['Requerido',(R.W?R.W+' × '+R.H+' mm (vano de obra de la ficha)':'—')],['Paso libre',ti.paso||'—'],['GUID',p.g]];
+  filas.forEach(([a,b])=>{doc.setFont('helvetica','bold');doc.setFontSize(8.3);doc.setTextColor(100,116,139);doc.text(a,M,y);doc.setFont('helvetica','normal');doc.setTextColor(30,41,59);const ls=doc.splitTextToSize(String(b),88).slice(0,2);doc.text(ls,M+22,y);y+=ls.length*3.8+1;});
+  doc.addImage(miniPlano(p),'JPEG',W-M-80,36,80,52.5);doc.setDrawColor(203,213,225);doc.rect(W-M-80,36,80,52.5);doc.setFontSize(7);doc.setTextColor(100,116,139);doc.text('Ubicación en planta · '+etqNivel(p.nv),W-M-80,91.5);
+  /* esquema en H */
+  const y0=98,bx=M,bw=118,bh=106;doc.setFillColor(248,250,252);doc.setDrawColor(226,232,240);doc.roundedRect(bx,y0,bw,bh,2,2,'FD');
+  doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(30,41,59);doc.text('Esquema del vano y refuerzo (vista de frente)',bx+3,y0+5.5);
+  const Wr=R.W||v.maxW,Hr=R.H||(v.maxH||2100),sc=Math.min(64/Wr,62/Hr),ow=Wr*sc,oh=Hr*sc,ox=bx+(bw-ow)/2+4,oy=y0+29,cj=Math.max(100*sc,3.2),sob=8;
+  /* cajones y travesaño (H) */
+  doc.setFillColor(148,163,184);doc.rect(ox-cj,oy-sob,cj,oh+sob,'F');doc.rect(ox+ow,oy-sob,cj,oh+sob,'F');doc.setFillColor(100,116,139);doc.rect(ox,oy-2.2,ow,2.2,'F');
+  doc.setDrawColor(51,65,85);doc.setLineWidth(.4);doc.line(ox-cj-6,oy+oh,ox+ow+cj+6,oy+oh);doc.setFontSize(6.5);doc.setTextColor(100,116,139);doc.text('NPT',ox-cj-6,oy+oh+3);doc.text('cajón 150x100x4',ox-cj-1.2,oy+oh-2,{angle:90});
+  doc.setLineDashPattern([1,1],0);doc.setDrawColor(148,163,184);doc.line(ox+ow/2,oy,ox+ow/2,oy+oh);
+  if(m.di&&m.di[0]>0){doc.line(ox,oy,ox+ow,oy+oh);doc.line(ox+ow,oy,ox,oy+oh);}doc.setLineDashPattern([],0);doc.setLineWidth(.2);
+  /* cota requerida (gris, afuera) */
+  doc.setDrawColor(148,163,184);doc.setTextColor(100,116,139);doc.setFontSize(7.2);const yr=oy-sob-5;doc.line(ox,yr,ox+ow,yr);doc.line(ox,yr-1.2,ox,yr+1.2);doc.line(ox+ow,yr-1.2,ox+ow,yr+1.2);doc.text('Requerido '+(R.W||'—'),ox+ow/2,yr-1.2,{align:'center'});
+  const xr=ox+ow+cj+4;doc.line(xr,oy,xr,oy+oh);doc.line(xr-1.2,oy,xr+1.2,oy);doc.line(xr-1.2,oy+oh,xr+1.2,oy+oh);doc.text('Req. '+(R.H||'—'),xr+1.5,oy+oh/2,{angle:90});
+  /* cotas medidas (en colores, adentro) */
+  const cotaH=(yy,val,ref,et)=>{if(!(val>0))return;const d=dif(val,ref),c=RGB(colD(d));doc.setDrawColor(...c);doc.setLineWidth(.5);doc.line(ox+1,yy,ox+ow-1,yy);doc.line(ox+1,yy-1.3,ox+1,yy+1.3);doc.line(ox+ow-1,yy-1.3,ox+ow-1,yy+1.3);
+    doc.setFillColor(255,255,255);const tx=fmm(val)+'  ('+dmm(d)+')';doc.setFontSize(7.6);const tw=doc.getTextWidth(tx)+3;doc.rect(ox+ow/2-tw/2,yy-3.3,tw,3.4,'F');doc.setTextColor(...c);doc.setFont('helvetica','bold');doc.text(tx,ox+ow/2,yy-.6,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(100,116,139);doc.text(et,ox+2,yy+2.8);doc.setLineWidth(.2);};
+  cotaH(oy+5,m.an[0],R.W,'ancho superior');cotaH(oy+oh/2,m.an[1],R.W,'ancho medio');cotaH(oy+oh-4,m.an[2],R.W,'ancho inferior');
+  const cotaV=(xx,val,ref,izq)=>{if(!(val>0))return;const d=dif(val,ref),c=RGB(colD(d));doc.setDrawColor(...c);doc.setLineWidth(.5);doc.line(xx,oy+1,xx,oy+oh-1);doc.line(xx-1.3,oy+1,xx+1.3,oy+1);doc.line(xx-1.3,oy+oh-1,xx+1.3,oy+oh-1);
+    doc.setTextColor(...c);doc.setFont('helvetica','bold');doc.setFontSize(7.6);doc.text(fmm(val)+'  ('+dmm(d)+')',xx+(izq?2.6:-1),oy+oh*0.72,{angle:90});doc.setFont('helvetica','normal');doc.setLineWidth(.2);};
+  cotaV(ox+4,(m.al||[])[0],R.H,true);cotaV(ox+ow-4,(m.al||[])[1],R.H,false);
+  /* plomo, nivel, escuadra */
+  doc.setFontSize(7);doc.setTextColor(51,65,85);const yi=y0+bh-9;
+  doc.text('Plomo jamba izq.: '+(m.pl&&m.pl[0]!=null?fmm(m.pl[0])+' mm':'—')+'    Plomo jamba der.: '+(m.pl&&m.pl[1]!=null?fmm(m.pl[1])+' mm':'—')+'    Nivel dintel: '+(m.ni!=null?fmm(m.ni)+' mm':'—'),bx+3,yi);
+  doc.text('Escuadra: diagonal 1 '+(m.di&&m.di[0]>0?fmm(m.di[0]):'—')+' · diagonal 2 '+(m.di&&m.di[1]>0?fmm(m.di[1]):'—')+(v.esc!=null?' · diferencia '+fmm(v.esc)+' mm':''),bx+3,yi+4);
+  doc.setFontSize(6.5);doc.setTextColor(100,116,139);[['Exacto (0,0 mm)',VRES.ok.c],['Más angosto',VRES.falta.c],['Más ancho',VRES.sobra.c]].forEach(([n,c],j)=>{doc.setFillColor(...RGB(c));doc.rect(bx+3+j*30,y0+8.2,3,2.2,'F');doc.text(n,bx+7+j*30,y0+10);});
+  /* tabla requerido / medido */
+  const tx0=bx+bw+4,tw0=W-M-tx0;let ty=y0;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(30,41,59);doc.text('Debería tener / tiene',tx0,ty+5.5);ty+=9;
+  const cols=[tx0,tx0+24,tx0+39,tx0+54];doc.setFontSize(7.2);['Medida','Req.','Medido','Dif.'].forEach((c,j)=>{doc.setFillColor(226,232,240);doc.rect(cols[j],ty-3.4,j?15:24,4.6,'F');doc.text(c,cols[j]+(j?7.5:1.5),ty,j?{align:'center'}:undefined);});ty+=4.6;doc.setFont('helvetica','normal');
+  [['Ancho sup.',m.an[0],R.W],['Ancho medio',m.an[1],R.W],['Ancho inf.',m.an[2],R.W],['Alto izq.',(m.al||[])[0],R.H],['Alto der.',(m.al||[])[1],R.H]].forEach(([n,val,ref])=>{const d=dif(val,ref);doc.setDrawColor(226,232,240);[0,1,2,3].forEach(j=>doc.rect(cols[j],ty-3.4,j?15:24,4.6));
+    doc.setTextColor(30,41,59);doc.text(n,cols[0]+1.5,ty);doc.text(ref?String(ref):'—',cols[1]+7.5,ty,{align:'center'});doc.text(val>0?fmm(val):'—',cols[2]+7.5,ty,{align:'center'});doc.setTextColor(...RGB(colD(d)));doc.setFont('helvetica','bold');doc.text(d==null?'—':dmm(d).replace(' mm',''),cols[3]+7.5,ty,{align:'center'});doc.setFont('helvetica','normal');ty+=4.6;});
+  ty+=3;doc.setFillColor(...RGB(VRES[v.res].c));doc.roundedRect(tx0,ty-3.6,tw0,6,1.5,1.5,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(VRES[v.res].n,tx0+tw0/2,ty+.6,{align:'center'});ty+=6;
+  doc.setTextColor(30,41,59);doc.setFont('helvetica','normal');doc.setFontSize(7.6);const qh=doc.splitTextToSize(queHacer(v),tw0).slice(0,5);doc.text(qh,tx0,ty+1.5);ty+=qh.length*3.4+4;
+  doc.setFontSize(7);doc.setTextColor(100,116,139);doc.text(doc.splitTextToSize('Medido por '+t.por+' · '+fechaHora(t.ts),tw0).slice(0,2),tx0,ty);ty+=8;
+  /* evaluación Bash */
+  doc.setDrawColor(148,163,184);doc.setTextColor(30,41,59);doc.setFont('helvetica','bold');doc.setFontSize(8.2);doc.text('Evaluación Bash',tx0,ty);doc.setFont('helvetica','normal');doc.setFontSize(7.8);ty+=4.5;
+  doc.rect(tx0,ty-2.6,3,3);doc.text('Acepta',tx0+4.5,ty);doc.rect(tx0+22,ty-2.6,3,3);doc.text('No acepta (corregir)',tx0+26.5,ty);ty+=11;doc.line(tx0,ty,W-M,ty);doc.setFontSize(6.6);doc.setTextColor(120,130,145);doc.text('Nombre, firma y fecha',tx0,ty+3);
+  /* historia */
+  let yh=y0+bh+7;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(30,41,59);doc.text('Historia de la puerta',M,yh);yh+=2;
+  const hs=ticketsTodos().filter(z=>!z.borrado&&z.g.includes(p.g)).sort((a,b)=>a.ts.localeCompare(b.ts));const ult=hs.slice(-9);
+  const hc=[M,M+28,M+74,M+108];doc.setFontSize(7.2);yh+=3.5;['Fecha','Registro','Por','Nota'].forEach((c,j)=>{doc.setFillColor(226,232,240);doc.rect(hc[j],yh-3.4,(hc[j+1]||W-M)-hc[j],4.6,'F');doc.text(c,hc[j]+1.5,yh);});yh+=4.6;doc.setFont('helvetica','normal');
+  if(hs.length>ult.length){doc.setTextColor(100,116,139);doc.text('… '+(hs.length-ult.length)+' registro(s) anteriores',M+1.5,yh);yh+=4.2;}
+  ult.forEach(z=>{const col=EST[z.tipo]?EST[z.tipo].color:z.tipo==='prob'?'#0F172A':z.tipo==='rdi'?'#0891B2':z.tipo==='vano'?'#0EA5E9':'#64748B';doc.setFillColor(...RGB(col));doc.circle(hc[1]+1.6,yh-1.1,1.2,'F');doc.setTextColor(30,41,59);
+    doc.text(fechaHora(z.ts),hc[0]+1.5,yh);doc.text(doc.splitTextToSize(TKP[z.tipo]||z.tipo,43)[0],hc[1]+4,yh);doc.text(doc.splitTextToSize(z.por||'',33)[0],hc[2]+1.5,yh);doc.text(doc.splitTextToSize(z.nota||'',W-M-hc[3]-2)[0]||'',hc[3]+1.5,yh);doc.setDrawColor(241,245,249);doc.line(M,yh+1.4,W-M,yh+1.4);yh+=4.4;});
+  /* fotos */
+  const fs=[];for(const z of hs.slice().reverse()){for(const f of z.fotos||[]){if(fs.length>=4)break;fs.push(f);}if(fs.length>=4)break;}
+  if(fs.length){yh+=3;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('Fotos recientes',M,yh);yh+=2;const fw=(W-2*M-9)/4,fh=Math.min(fw*0.75,H-14-yh);
+    for(let j=0;j<fs.length;j++){const d=await fotoDe(fs[j].id);if(d){try{doc.addImage(d,'JPEG',M+j*(fw+3),yh,fw,fh,undefined,'FAST');}catch(e){}}}}
+}
 async function pdfVanos(){const L=vanosLista(),med=L.filter(x=>x.v);if(!med.length){toast('Todavía no hay vanos medidos'+(estado.fNivel?' en este nivel':''));return;}
   progreso('Armando el informe de vanos…');try{const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297,M=12;let y=0,pag=0;const nv=estado.fNivel;
   const cab=()=>{pag++;doc.setFillColor(15,118,110);doc.rect(0,0,W,14,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Levantamiento de vanos de puertas cortafuego',M,9.3);
@@ -1527,26 +1585,8 @@ async function pdfVanos(){const L=vanosLista(),med=L.filter(x=>x.v);if(!med.leng
     doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(etqNivel(n.id)+' · '+mm.length+' vano(s) medido(s)',M,y);doc.setFont('helvetica','normal');doc.setFontSize(8.2);
     doc.text('Verde: cumple (0,0 mm) · Rojo: más angosto · Amarillo: más ancho · Gris: sin medir',M,y+4.5);
     doc.addImage(planoVanos(n,1600,1000),'JPEG',M,y+7,W-2*M,(W-2*M)*1000/1600);y+=7+(W-2*M)*1000/1600+6;}
-  nueva();doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text('Detalle por vano',M,y);y+=6;let k=0;
-  const celdas=(x0,y0,cab,fil,anch)=>{doc.setFontSize(7.6);let xx=x0;cab.forEach((c,i)=>{doc.setFillColor(226,232,240);doc.rect(xx,y0,anch[i],4.6,'F');doc.setFont('helvetica','bold');doc.text(c,xx+anch[i]/2,y0+3.3,{align:'center'});xx+=anch[i];});
-    fil.forEach((f,j)=>{xx=x0;f.forEach((c,i)=>{const yy=y0+4.6+j*4.6;doc.setDrawColor(226,232,240);doc.rect(xx,yy,anch[i],4.6);doc.setFont('helvetica',i===0?'bold':'normal');
-      if(Array.isArray(c)){doc.setTextColor(...hex(c[1]));c=c[0];}doc.text(String(c),xx+anch[i]/2,yy+3.3,{align:'center'});doc.setTextColor(30,41,59);xx+=anch[i];});});return y0+4.6*(fil.length+1);};
-  const colD=d=>d==null?'#334155':d<0?VRES.falta.c:d>0?VRES.sobra.c:VRES.ok.c;
-  for(const x of med){const {p,v}=x;k++;const t=v.t,m=v.m,R=v.R;const ims=[];for(const f of t.fotos||[]){const d=await fotoDe(f.id);if(d)ims.push(d);}
-    const alto=96;if(y+alto>H-12)nueva();const y0=y;doc.setDrawColor(226,232,240);doc.setFillColor(248,250,252);doc.roundedRect(M,y,W-2*M,alto-4,2,2,'FD');doc.setFillColor(...hex(VRES[v.res].c));doc.rect(M,y0,2.2,alto-4,'F');y+=6;
-    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('V-'+String(k).padStart(3,'0')+'  '+p.t+' · '+etqNivel(p.nv),M+5,y);doc.setTextColor(...hex(VRES[v.res].c));doc.setFontSize(9);doc.text(VRES[v.res].n.toUpperCase(),W-M-3,y,{align:'right'});doc.setTextColor(30,41,59);y+=5;
-    const ti=TIPOS[p.t]||{};const filas=[['Recintos',recintos(p).replace(/ ↔ /g,' / ')],['Ejes',ejesDe(p)||'—'],['Código',p.t+' · '+(ti.d||'')+' · '+(ti.rf||'')+' · ID Revit '+(p.id||'—')],['Requerido',(R?R.W+' x '+R.H+' mm (ancho x alto, vano de obra de la ficha)':'—')]];
-    const tx=M+5,tw=W-2*M-82;filas.forEach(([a,b])=>{doc.setFont('helvetica','bold');doc.setFontSize(8.1);doc.setTextColor(100,116,139);doc.text(a,tx,y);doc.setFont('helvetica','normal');doc.setTextColor(30,41,59);const ls=doc.splitTextToSize(String(b),tw-20).slice(0,2);doc.text(ls,tx+20,y);y+=Math.max(4.1,ls.length*3.6)+.4;});
-    y+=1;const d=(a,r)=>a>0&&r?r1(a-r):null;
-    y=celdas(tx,y,['','Superior','Medio','Inferior'],[['Ancho',...[0,1,2].map(i=>nn(m.an[i]))],['Dif.',...[0,1,2].map(i=>[dmm(d(m.an[i],R&&R.W)),colD(d(m.an[i],R&&R.W))])]],[14,30,30,30]);y+=1.5;
-    y=celdas(tx,y,['','Extremo izq.','Extremo der.','Escuadra'],[['Alto',...[0,1].map(i=>nn((m.al||[])[i])),'D1 '+nn(m.di&&m.di[0])],['Dif.',...[0,1].map(i=>[dmm(d((m.al||[])[i],R&&R.H)),colD(d((m.al||[])[i],R&&R.H))]),'D2 '+nn(m.di&&m.di[1])],['Plomo',nn(m.pl&&m.pl[0]),nn(m.pl&&m.pl[1]),'Dif. '+(v.esc!=null?fmm(v.esc)+' mm':'—')]],[14,30,30,30]);
-    doc.setFontSize(7.8);doc.text('Nivel del dintel (diferencia entre extremos): '+(m.ni!=null?fmm(m.ni)+' mm':'—'),tx,y+3.6);y+=5.5;
-    doc.setFont('helvetica','bold');doc.text('Resultado: ',tx,y+2);doc.setFont('helvetica','normal');doc.text(doc.splitTextToSize(queHacer(v),tw-16).slice(0,2),tx+16,y+2);y+=8;
-    doc.setFontSize(7.6);doc.setTextColor(100,116,139);doc.text(doc.splitTextToSize('Medido por '+t.por+' ('+(NOMR[t.rol]||t.rol)+') · '+fechaHora(t.ts)+(t.nota?' · Nota: '+t.nota:''),tw).slice(0,2),tx,y);doc.setTextColor(30,41,59);
-    doc.addImage(miniPlano(p),'JPEG',W-M-75,y0+9,72,ims.length?34:47);ims.slice(0,2).forEach((dd,i)=>{try{doc.addImage(dd,'JPEG',W-M-75+i*37,y0+45,35,26,undefined,'FAST');}catch(e){}});
-    const yb=y0+alto-17;doc.setDrawColor(148,163,184);doc.setFontSize(7.8);doc.setFont('helvetica','bold');doc.text('Evaluación Bash:',W-M-75,yb);doc.setFont('helvetica','normal');doc.rect(W-M-75,yb+2,3,3);doc.text('Acepta',W-M-70.5,yb+4.6);doc.rect(W-M-52,yb+2,3,3);doc.text('No acepta (corregir)',W-M-47.5,yb+4.6);
-    doc.line(W-M-75,yb+11,W-M-3,yb+11);doc.setFontSize(6.8);doc.setTextColor(120,130,145);doc.text('Nombre, firma y fecha',W-M-75,yb+13.5);doc.setTextColor(30,41,59);
-    y=y0+alto;}
+  /* v0.44 (15-12-2026, pedido de Renato): una hoja por puerta, gráfica: ubicación, coordenadas, estado, historia y esquema del refuerzo en H con lo requerido y lo medido en colores */
+  let k=0;for(const x of med){k++;nueva();await hojaVano(doc,x,k,{W,H,M});}
   pie();const b=doc.output('blob');progreso(null);await compartirVarios([new File([b],'Levantamiento_vanos_'+(nv||'HCQ')+'_'+hoyDia()+'.pdf',{type:'application/pdf'})],'Levantamiento de vanos','Levantamiento de vanos de puertas cortafuego · '+diaCorta(hoyDia()));}
   catch(e){progreso(null);toast('No se pudo armar el PDF: '+e.message,'error');}}
 async function excelVanos(){const L=vanosLista();progreso('Armando la planilla de vanos…');try{const H=t=>[t,1];const nv=estado.fNivel;const N=x=>x==null||x===''?'':x;
