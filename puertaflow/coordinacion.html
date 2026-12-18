@@ -514,7 +514,7 @@ textarea.campo{resize:vertical;min-height:70px;font-family:inherit}
   <div class="brand">
     <div class="brand-logo"><svg fill="none" viewBox="192 208 1218 1198" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
     <div class="brand-txt">
-      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v2.5</span></span>
+      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v2.6</span></span>
       <span class="brand-sub" id="subMarca">Coordinación de refuerzos</span>
     </div>
   </div>
@@ -566,7 +566,7 @@ textarea.campo{resize:vertical;min-height:70px;font-family:inherit}
   <button class="pestana activa" data-v="tablero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Tablero</span></button>
   <button class="pestana" data-v="planta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 11h8M11 5v14M15 11h6"/></svg><span>Planta</span></button>
 </nav>
-<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">Coordinación v2.5</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
+<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">Coordinación v2.6</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
 <div id="acceso">
   <div class="acceso-caja">
     <div class="acceso-logo"><svg fill="none" viewBox="192 208 1218 1198" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
@@ -991,7 +991,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
    Hospital de Coquimbo · Desarrollado por Renato Martínez Palominos
    © 2026 Renato Martínez Palominos – Todos los derechos reservados. */
 'use strict';
-const APP_VER='v2.5',OBRA='Hospital de Coquimbo';
+const APP_VER='v2.6',OBRA='Hospital de Coquimbo';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RUTA_TABI='../tabiflow/';
 let TIPOSTAB={},TABSEL=null;   /* v0.21: tipos de tabique (TF en rojo tenue) y tabique tocado */
@@ -1094,11 +1094,12 @@ const VCASO={B:{n:'bajo viga',color:'#E53935'},C:{n:'contra viga',color:'#FB8C00
 const vigaMod=g=>(VIGA&&VIGA.f&&VIGA.f[g])||null;
 function vigaLev(g){const s=ESTADO.get(g);return s&&s.vlev?s.vlev:null;}
 /* caso vigente de la puerta: el confirmado en terreno manda; si no, el del modelo. Devuelve 'B'|'C'|'D'|'A'|null (null = sin dato u «otro») */
-function vigaCaso(g){const l=vigaLev(g);if(l){const c=l.vig[g].c;return c==='S'?'A':(c==='B'||c==='C'||c==='D')?c:null;}const m=vigaMod(g);return m?m.c:null;}
+function vigaCaso(g){const l=vigaLev(g);if(l){const c=l.vig[g].c;return c==='S'?'A':(c==='B'||c==='C'||c==='D')?c:null;}const m=vigaMod(g);return m?(m.x?'A':m.c):null;} /* v2.6: m.x = instalada con detalle normal, fuera del estudio → sin interferencia */
 const vigaInterf=g=>{const c=vigaCaso(g);return c==='B'||c==='C'||c==='D';};
 const vigaTxtCaso=(c,mm)=>c==='S'?'Sin interferencia':c==='O'?'Otro':c+' · '+VCASO[c].n+((c==='D'||mm!=null&&c!=='B')&&mm!=null?' ('+mm+' mm)':'');
 function vigaTxtCajon(c){if(!c||!c.c)return '—';if(c.c==='A')return 'A · libre';return c.c+' · '+(c.m==null?'':c.m<0?'solape '+(-c.m)+' mm':c.m+' mm')+(c.v?' · '+c.v:'')+(c.o?' · '+c.o:'')+(c.b?' · viga de borde':'');}
 function vigaFichaHTML(p){const m=vigaMod(p.g),l=vigaLev(p.g);if(!m&&!l)return '';const c0=vigaCaso(p.g),col=c0?VCASO[c0].color:'#CBD5E1';let h='';
+  if(m&&m.x&&!l)return '<div class="info-sello" style="background:#fff;border-color:#64748B;border-left:6px solid #64748B;color:var(--texto);margin-top:6px">🏗️ <b>Instalada con detalle normal · fuera del estudio</b>'+(m.n?' · '+m.n:'')+'<br><small>Puerta ya instalada con la instalación normal; no requiere refuerzo por viga.</small></div>';
   if(m){const pe=m.c==='A'?null:(m.i.c===m.c?m.i:m.d);h+='<b>Interferencia viga (modelo): '+(m.c==='A'?'A · libre':m.c+' · '+VCASO[m.c].n+(pe&&pe.v?' · '+escapar(pe.v):'')+(pe&&pe.o?' · '+escapar(pe.o):'')+(m.n?' · '+m.n:''))+'</b>';
     if(m.c!=='A')h+='<br><small>Cajón izq.: '+escapar(vigaTxtCajon(m.i))+'<br>Cajón der.: '+escapar(vigaTxtCajon(m.d))+'<br>Viga de borde: <b>'+((m.i.b||m.d.b)?'sí (sin losa al otro lado)':'no')+'</b></small>';}
   if(l){const v=l.vig[p.g];h+=(h?'<br>':'')+'✔ <b>Confirmado en terreno por '+escapar(l.por)+', '+fechaHora(l.ts)+': '+escapar(vigaTxtCaso(v.c,v.mm))+'</b>'+(l.nota?'<br><i>'+escapar(l.nota)+'</i>':'')+(l.fotos&&l.fotos.length?' · 📷 '+l.fotos.length+' (ver historial)':'');}
