@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<title>PuertaPlan v0.38 · Hospital de Coquimbo</title>
+<title>PuertaPlan v0.39 · Hospital de Coquimbo</title>
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,7 +498,7 @@ html.oscuro #visor{background:#0F172A}
   <div class="brand">
     <div class="brand-logo"><svg viewBox="192 208 1218 1198" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
     <div class="brand-txt">
-      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.38</span></span>
+      <span class="brand-name"><span class="np">Puerta</span><span class="np2">Plan</span><span class="ver">v0.39</span></span>
       <span class="brand-sub" id="subMarca">Hospital de Coquimbo · Puertas</span>
     </div>
   </div>
@@ -513,7 +513,7 @@ html.oscuro #visor{background:#0F172A}
         <div class="saludo" id="saludo"></div>
         <div class="heroe-top">
           <div class="heroe-ico" style="background:#0F766E"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M6 3h10l2 1v16l-2 1H6z"/><circle cx="14" cy="12" r="1"/></svg></div>
-          <div><span class="eyebrow">PuertaPlan v0.38 · Módulo de puertas de FlujoPlan</span><h2>Ubica cada tipo de puerta y marca su avance</h2></div>
+          <div><span class="eyebrow">PuertaPlan v0.39 · Módulo de puertas de FlujoPlan</span><h2>Ubica cada tipo de puerta y marca su avance</h2></div>
         </div>
         <p>Todas las puertas del modelo BIM ya están cargadas por nivel, con su tipo, resistencia al fuego y clasificación acústica. Usa <b>🎯 Filtrar tipos</b> para encerrar en un círculo de color uno o varios tipos (por ejemplo las cortafuego) y ubícalas piso por piso. Las puertas RF y acústicas llevan la etapa de <b>refuerzo metálico</b>.</p>
         <div class="leyenda-tipos"><span class="ley"><span class="ic g" style="background:#64748B"></span>Trazado</span><span class="ley"><span class="ic g" style="background:#DC2626"></span>Refuerzo</span><span class="ley"><span class="ic g" style="background:#F59E0B"></span>Recibido</span><span class="ley"><span class="ic g" style="background:#2563EB"></span>Marco</span><span class="ley"><span class="ic g" style="background:#7C3AED"></span>Hoja</span><span class="ley"><span class="ic g" style="background:#16A34A"></span>Quincallería</span></div>
@@ -570,7 +570,7 @@ html.oscuro #visor{background:#0F172A}
   <button class="pestana" data-v="plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 11h8M11 5v14M15 11h6"/></svg><span>Planta</span></button>
   <button class="pestana" data-v="avance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Avance</span></button>
 </nav>
-<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">v0.38</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
+<footer id="pie"><span class="marca">PuertaPlan</span> <span class="vpie">v0.39</span> · © 2026 FlujoPlan · <a href="../obraflow/" style="color:inherit;white-space:nowrap;font-weight:700">🏗 Todos los módulos</a> · Hospital de Coquimbo</footer>
 <div id="acceso">
   <div class="acceso-caja">
     <div class="acceso-logo"><svg viewBox="192 208 1218 1198" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="192" y="208" width="1218" height="1198" rx="200" fill="#DC0428"/><g fill="#fff"><path d="M640 640H960V1120H640Z" opacity=".35"/><path d="M640 640H900L960 670V1120L900 1150H640Z"/><circle cx="860" cy="890" r="26" fill="#DC0428"/><path d="M430 815C330 975 360 1205 745 1236C1110 1252 1410 960 1135 703C1295 905 1080 1175 740 1166C420 1158 335 985 430 815Z"/><path d="M462 652C625 455 860 375 1045 437L1050 388L1140 515H988L1020 483C860 440 650 480 462 652Z"/></g></svg></div>
@@ -592,11 +592,91 @@ html.oscuro #visor{background:#0F172A}
 <div id="toasts"></div>
 <input type="file" id="inputRespaldo" accept="application/json,.json" hidden>
 <script>
+'use strict';
+/* PuertaPlan · sincronización en la nube (Cloud Firestore, plan gratuito Spark) por la API REST, sin SDK ni dependencias.
+   Coordinación v3.0 (21-12-2026, pedido de Renato): los tickets y sus fotos viajan CIFRADOS con la llave de coordinación (K_c);
+   la nube solo ve texto cifrado. Solo se agregan documentos (reglas: herramientas/firestore.rules). Lo usan coord.js (sube y baja)
+   y app.js de PuertaPlan (solo baja). La configuración de abajo es el identificador web público del proyecto, no un secreto.
+   © 2026 Renato Martínez Palominos – Todos los derechos reservados. */
+const NUBE=(()=>{
+  const FB={apiKey:'AIzaSyAoN2akwYZwXvkKgFpgvYndAi9Kf9lhzwQ',projectId:'flujoplan'};
+  const PRUEBA=(()=>{try{return new URLSearchParams(location.search).get('fs')==='prueba';}catch(e){return false;}})();
+  const RAIZ=PRUEBA?'prueba':'hcq',SUF=PRUEBA?'_prueba':'';
+  const DOCS='projects/'+FB.projectId+'/databases/(default)/documents';
+  const API='https://firestore.googleapis.com/v1/'+DOCS;
+  const INICIO='1970-01-01T00:00:00Z',PAGINA=500,HOLGURA=30000;
+  /* ---- caché local propia (IndexedDB aparte de la cola de tickets; en modo prueba, otra) ---- */
+  const mem={tickets:{},fotos:{},meta:{}};let dbP=null;
+  const abrir=()=>dbP||(dbP=new Promise(res=>{try{const q=indexedDB.open('PuertaCoordNube'+SUF,1);
+    q.onupgradeneeded=()=>['tickets','fotos','meta'].forEach(s=>{if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s,{keyPath:'id'});});
+    q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null);}catch(e){res(null);}}));
+  async function op(st,modo,fn){const db=await abrir();if(!db)return undefined;return new Promise((res,rej)=>{const t=db.transaction(st,modo);const r=fn(t.objectStore(st));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error);});}
+  async function guardar(st,o){mem[st][o.id]=o;try{await op(st,'readwrite',s=>s.put(o));}catch(e){}}
+  async function tomar(st,id){if(mem[st][id])return mem[st][id];try{return await op(st,'readonly',s=>s.get(id));}catch(e){return undefined;}}
+  const meta=async k=>{const r=await tomar('meta',k);return r?r.v:undefined;};
+  const ponMeta=(k,v)=>guardar('meta',{id:k,v});
+  /* ---- red ---- */
+  const fallo=(msg,extra)=>Object.assign(new Error(msg),extra||{});
+  async function http(url,opc){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),60000);
+    try{const r=await fetch(url,Object.assign({cache:'no-store',signal:ab.signal},opc||{}));let j=null;try{j=await r.json();}catch(e){}return {ok:r.ok,status:r.status,j};}
+    catch(e){throw fallo('sin conexión',{red:true});}finally{clearTimeout(t);}}
+  const errorDe=r=>{const j=Array.isArray(r.j)?r.j[0]:r.j;return (j&&j.error)||{};};
+  /* ---- sesión anónima: el mismo usuario en este teléfono ---- */
+  let tokP=null,auth=null;
+  function token(renovar){return tokP||(tokP=(async()=>{auth=auth||await meta('auth')||null;
+    if(!renovar&&auth&&auth.id&&auth.exp-60000>Date.now())return auth.id;
+    if(auth&&auth.ref){const r=await http('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(auth.ref)});
+      if(r.ok&&r.j&&r.j.id_token){auth={id:r.j.id_token,ref:r.j.refresh_token||auth.ref,exp:Date.now()+(+r.j.expires_in||3600)*1000};await ponMeta('auth',auth);return auth.id;}
+      if(r.status>=500||r.status===429)throw fallo('autenticación '+r.status,{auth:true});}
+    const r=await http('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+    if(!r.ok||!r.j||!r.j.idToken)throw fallo('autenticación '+r.status,{auth:true});
+    auth={id:r.j.idToken,ref:r.j.refreshToken,exp:Date.now()+(+r.j.expiresIn||3600)*1000};await ponMeta('auth',auth);return auth.id;})().finally(()=>{tokP=null;}));}
+  async function llamar(url,opc){opc=opc||{};const ir=async t=>http(url,Object.assign({},opc,{headers:Object.assign({Authorization:'Bearer '+t},opc.headers||{})}));
+    let r=await ir(await token());if(r.status===401)r=await ir(await token(true));if(r.status===429)throw fallo('cuota diaria agotada',{cuota:true});return r;}
+  /* ---- documentos ---- */
+  const nombre=(col,id)=>DOCS+'/'+RAIZ+'/coord/'+col+'/'+id;
+  async function leer(col,id){const r=await llamar(API+'/'+RAIZ+'/coord/'+col+'/'+encodeURIComponent(id));
+    if(r.status===404)return null;if(!r.ok)throw fallo('lectura '+r.status);const f=r.j&&r.j.fields;return f&&f.c?f.c.stringValue:null;}
+  /* solo crea (nunca modifica): si ya existe, se da por subido; t = hora del servidor */
+  async function crear(col,id,c){const fields={c:{stringValue:c}};if(col==='tickets')fields.v={integerValue:'1'};
+    const r=await llamar(API+':commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:nombre(col,id),fields},currentDocument:{exists:false},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]})});
+    if(r.ok)return 'nuevo';const e=errorDe(r);
+    if(r.status===409||e.status==='ALREADY_EXISTS')return 'existia';
+    if(r.status===403||e.status==='FAILED_PRECONDITION'){if(await leer(col,id)!=null)return 'existia';}   /* un reintento sobre un documento existente puede volver como «sin permiso» */
+    throw fallo('escritura '+r.status+' '+(e.status||''),{status:r.status});}
+  const orden=t=>String(t).replace(/(?:\.(\d+))?Z$/,(x,f)=>'.'+((f||'')+'000000000').slice(0,9)+'Z');
+  /* baja SOLO lo nuevo (t > cursor), lo descifra con descifra(c) y lo deja en la caché. Devuelve cuántos tickets cambiaron.
+     El cursor queda como máximo 30 s antes de la hora de lectura: así no se pierde un documento que se confirme un instante tarde. */
+  async function traer(descifra){let cursor=await meta('cursor')||INICIO,desde=cursor,cambios=0;
+    for(;;){const r=await llamar(API+'/'+RAIZ+'/coord:runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'tickets'}],
+        where:{fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN',value:{timestampValue:desde}}},orderBy:[{field:{fieldPath:'t'}}],limit:PAGINA}})});
+      if(!r.ok||!Array.isArray(r.j))throw fallo('consulta '+r.status+' '+(errorDe(r).status||''));
+      const filas=r.j.filter(x=>x.document);if(!filas.length)break;let ult=desde,lectura='';
+      for(const x of filas){const d=x.document,f=d.fields||{},id=d.name.split('/').pop(),t=f.t&&f.t.timestampValue;if(t)ult=t;lectura=x.readTime||lectura;
+        let obj=null;try{obj=await descifra(f.c.stringValue);}catch(e){}                     /* un documento ajeno o dañado se ignora */
+        if(!valido(obj))continue;const antes=await tomar('tickets',id);if(!antes||JSON.stringify(antes.tk)!==JSON.stringify(obj)){await guardar('tickets',{id,tk:obj,t});cambios++;}}
+      const seguro=new Date((Date.parse(lectura)||Date.now())-HOLGURA).toISOString();
+      const cand=orden(ult)<orden(seguro)?ult:seguro;if(orden(cand)>orden(cursor)){cursor=cand;await ponMeta('cursor',cursor);}
+      if(filas.length<PAGINA||ult===desde)break;desde=ult;}
+    return cambios;}
+  const ID=/^[\w-]{1,80}$/;
+  const valido=t=>!!t&&ID.test(t.id||'')&&typeof t.tipo==='string'&&Array.isArray(t.g)&&typeof t.ts==='string'&&typeof t.dia==='string'&&(!t.fotos||(Array.isArray(t.fotos)&&t.fotos.every(f=>f&&ID.test(f.id||''))));
+  async function tickets(){let l=[];try{l=await op('tickets','readonly',s=>s.getAll())||[];}catch(e){}const m=new Map(l.map(x=>[x.id,x]));Object.values(mem.tickets).forEach(x=>m.set(x.id,x));return [...m.values()].map(x=>x.tk);}
+  return {PRUEBA,RAIZ,SUF,leer,crear,traer,tickets,
+    ponTicket:(docId,tk)=>guardar('tickets',{id:docId,tk}),
+    foto:async id=>{const r=await tomar('fotos',id);return r?r.d:null;},
+    ponFoto:(id,d)=>guardar('fotos',{id,d}),
+    borrarFotos:async()=>{mem.fotos={};try{await op('fotos','readwrite',s=>s.clear());}catch(e){}},
+    banda:()=>{if(!PRUEBA||document.getElementById('bandaPrueba'))return;const b=document.createElement('div');b.id='bandaPrueba';b.textContent='⚠ MODO PRUEBA';
+      b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(1px + env(safe-area-inset-top));z-index:500;background:#F59E0B;color:#111827;font-weight:800;font-size:10px;padding:1px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap';document.body.appendChild(b);}};
+})();
+document.addEventListener('DOMContentLoaded',()=>NUBE.banda());
+
 /* PuertaPlan · módulo de puertas de FlujoPlan 
    Hospital de Coquimbo · Desarrollado por Renato Martínez Palominos
    © 2026 Renato Martínez Palominos – Todos los derechos reservados. */
 'use strict';
-const APP_VER='v0.38',OBRA='Hospital de Coquimbo';
+const APP_VER='v0.39',OBRA='Hospital de Coquimbo';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RUTA_TABI='../tabiflow/';
 let TIPOSTAB={},TABSEL=null;   /* v0.23: tabiques TF en rojo y su ficha al tocarlos (igual que la coordinación) */
@@ -683,13 +763,21 @@ async function cargarModelos(){progreso('Abriendo los planos…');
   progreso(null);}
 /* tickets de la página de coordinación: frente liberado → trazado, refuerzo instalado → refuerzo, recibido conforme → recibido */
 let KCOORD=null,FOF=null;
-async function cargarCoord(){try{const acc=await (await fetch('coord_acceso.json?t='+Date.now(),{cache:'no-store'})).json();const e=acc.roles.find(x=>x.rol==='obra');
-  const o=await descifrar(CLAVE,Uint8Array.from(atob(e.w),c=>c.charCodeAt(0)).buffer);const kc=await crypto.subtle.importKey('raw',Uint8Array.from(atob(o.k),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);KCOORD=kc;
-  let tk=[];try{tk=(await descifrar(kc,await bajar('coordavance.enc',true))).tickets||[];}catch(x){}
-  try{const db=await abrirDB('PuertaCoordHCQ',1,['tickets','meta']);const l=await new Promise(r=>{const q=db.transaction('tickets','readonly').objectStore('tickets').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([]);});db.close();tk=tk.concat(l);}catch(x){}
+/* v0.39: además de lo publicado, lee (solo lectura, ver nube.js) los tickets que los teléfonos suben solos a Firestore desde Coordinación v3.0 */
+let TKPUB=[],ULTNUBE=0;
+async function mezclarCoord(){let tk=TKPUB.concat(await NUBE.tickets());
+  try{const db=await abrirDB('PuertaCoordHCQ'+NUBE.SUF,1,['tickets','meta']);const l=await new Promise(r=>{const q=db.transaction('tickets','readonly').objectStore('tickets').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([]);});db.close();tk=tk.concat(l);}catch(x){}
   const m=new Map();tk.forEach(t=>{const p=m.get(t.id);if(!p||t.borrado)m.set(t.id,t);});const MAP={lib:'traz',inst:'ref',rem:'ref',ok:'rec',q_ok:'rec'};COORD=[];
   for(const t of m.values()){if(t.borrado||!MAP[t.tipo])continue;t.g.forEach(g=>COORD.push({id:'co-'+t.id+'-'+g,g,et:MAP[t.tipo],f:1,dia:t.dia,ts:t.ts,por:(t.por||'')+' (coordinación)',coord:true}));}
-  combinar();renderTodo();}catch(e){}}
+  combinar();renderTodo();}
+async function traerNube(){if(!KCOORD||!navigator.onLine)return;ULTNUBE=Date.now();try{if(await NUBE.traer(c=>descifrar(KCOORD,Uint8Array.from(atob(c),x=>x.charCodeAt(0)).buffer)))await mezclarCoord();}catch(e){}}
+async function cargarCoord(){try{const acc=await (await fetch('coord_acceso.json?t='+Date.now(),{cache:'no-store'})).json();const e=acc.roles.find(x=>x.rol==='obra');
+  const o=await descifrar(CLAVE,Uint8Array.from(atob(e.w),c=>c.charCodeAt(0)).buffer);const kc=await crypto.subtle.importKey('raw',Uint8Array.from(atob(o.k),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt']);KCOORD=kc;
+  try{TKPUB=(await descifrar(kc,await bajar('coordavance.enc',true))).tickets||[];}catch(x){}
+  await mezclarCoord();await traerNube();}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ULTNUBE>15000)traerNube();});
+window.addEventListener('online',()=>traerNube());
+setInterval(()=>{if(!document.hidden&&Date.now()-ULTNUBE>=115000)traerNube();},60000);
 async function cargarEquipo(manual){try{const b=await descifrar(CLAVE,await bajar('avance.enc',true));estado.base=b;await metaSet('base',b);combinar();renderTodo();if(manual)toast('Avance del equipo actualizado','ok');}
   catch(e){if(manual)toast(navigator.onLine?'Todavía no hay avance publicado de puertas':'Sin conexión: se muestra lo último guardado');}}
 /* ---------------- vistas ---------------- */
